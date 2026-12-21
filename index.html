@@ -1,0 +1,1820 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101c36">
+<title>Inventory Bengkel</title>
+
+<style>
+:root {
+    --navy: #101c36;
+    --blue: #2563eb;
+    --light: #f3f6fc;
+    --white: #ffffff;
+    --text: #1e293b;
+    --muted: #8490a5;
+    --green: #16a34a;
+    --orange: #ea580c;
+    --red: #dc2626;
+    --border: #e8edf5;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: var(--light);
+    color: var(--text);
+    min-height: 100vh;
+}
+
+button, input, select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+.app {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    width: 245px;
+    background: var(--navy);
+    color: white;
+    padding: 25px 17px;
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: 20;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 5px 10px 35px;
+}
+
+.brand-icon {
+    width: 43px;
+    height: 43px;
+    background: #2563eb;
+    border-radius: 13px;
+    display: grid;
+    place-items: center;
+    font-size: 23px;
+}
+
+.brand h2 {
+    font-size: 19px;
+}
+
+.brand p {
+    font-size: 11px;
+    color: #aab8d0;
+    margin-top: 4px;
+}
+
+.menu-label {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #8593ae;
+    padding: 10px;
+    margin-bottom: 10px;
+}
+
+.nav-btn {
+    width: 100%;
+    border: 0;
+    background: transparent;
+    color: #b9c4d8;
+    padding: 14px;
+    border-radius: 11px;
+    text-align: left;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin-bottom: 7px;
+    font-size: 14px;
+}
+
+.nav-btn .nav-icon {
+    font-size: 19px;
+}
+
+.nav-btn.active,
+.nav-btn:hover {
+    background: #263d68;
+    color: white;
+}
+
+.sidebar-bottom {
+    position: absolute;
+    bottom: 25px;
+    left: 20px;
+    right: 20px;
+    padding: 16px;
+    background: #1c2d4d;
+    border-radius: 12px;
+}
+
+.sidebar-bottom p {
+    font-size: 12px;
+    color: #bdc9dc;
+    line-height: 1.6;
+}
+
+/* MAIN */
+
+.main {
+    margin-left: 245px;
+    width: calc(100% - 245px);
+    min-width: 0;
+}
+
+.topbar {
+    height: 76px;
+    background: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 35px;
+    border-bottom: 1px solid var(--border);
+}
+
+.topbar h3 {
+    font-size: 17px;
+}
+
+.topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.admin {
+    width: 37px;
+    height: 37px;
+    background: #dbeafe;
+    color: #1d4ed8;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-weight: bold;
+}
+
+.admin-info p {
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.admin-info small {
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.content {
+    padding: 30px 35px;
+    max-width: 1500px;
+    margin: auto;
+}
+
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+}
+
+.welcome {
+    margin-bottom: 25px;
+}
+
+.welcome h1 {
+    font-size: 25px;
+    margin-bottom: 8px;
+}
+
+.welcome p {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+/* DASHBOARD */
+
+.hero {
+    background: linear-gradient(120deg, #172c55, #2563eb);
+    padding: 27px;
+    color: white;
+    border-radius: 18px;
+    margin-bottom: 22px;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero h2 {
+    font-size: 23px;
+    margin-bottom: 9px;
+}
+
+.hero p {
+    color: #dbeafe;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.hero-icon {
+    position: absolute;
+    right: 30px;
+    top: 15px;
+    font-size: 90px;
+    opacity: .17;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 25px;
+}
+
+.stat-card {
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    border: 1px solid var(--border);
+    box-shadow: 0 3px 12px #17255408;
+}
+
+.stat-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 17px;
+}
+
+.stat-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    font-size: 20px;
+}
+
+.blue-bg { background: #dbeafe; }
+.green-bg { background: #dcfce7; }
+.orange-bg { background: #ffedd5; }
+.red-bg { background: #fee2e2; }
+
+.stat-card p {
+    color: var(--muted);
+    font-size: 12px;
+    margin-bottom: 8px;
+}
+
+.stat-card h2 {
+    font-size: 27px;
+}
+
+.section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 25px 0 16px;
+    gap: 10px;
+}
+
+.section-head h2 {
+    font-size: 18px;
+}
+
+.link-btn {
+    color: var(--blue);
+    border: none;
+    background: transparent;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+/* PRODUCT CARDS */
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.product {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 12px;
+    transition: .2s;
+    min-width: 0;
+}
+
+.product:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px #17255412;
+}
+
+.product-image {
+    width: 100%;
+    height: 155px;
+    object-fit: contain;
+    background: #f5f7fb;
+    border-radius: 11px;
+    padding: 8px;
+}
+
+.product-info {
+    padding: 12px 3px 3px;
+}
+
+.product-category {
+    display: inline-block;
+    background: #eff6ff;
+    color: #2563eb;
+    font-size: 10px;
+    font-weight: bold;
+    padding: 6px 9px;
+    border-radius: 20px;
+    margin-bottom: 9px;
+}
+
+.product h3 {
+    font-size: 14px;
+    margin-bottom: 6px;
+    line-height: 1.4;
+}
+
+.product-price {
+    color: var(--blue);
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 9px;
+}
+
+.product-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 5px;
+}
+
+.product-bottom small {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.status {
+    display: inline-block;
+    padding: 6px 9px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.aman {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.menipis {
+    background: #ffedd5;
+    color: #c2410c;
+}
+
+.habis {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+/* BUTTONS */
+
+.btn {
+    border: 0;
+    padding: 11px 16px;
+    background: var(--blue);
+    color: white;
+    border-radius: 9px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.btn:hover {
+    opacity: .9;
+}
+
+.btn-green { background: var(--green); }
+.btn-red { background: var(--red); }
+.btn-gray { background: #64748b; }
+
+.btn-small {
+    padding: 8px 10px;
+    font-size: 11px;
+    border: 0;
+    border-radius: 7px;
+    color: white;
+}
+
+.edit { background: var(--blue); }
+.delete { background: var(--red); }
+
+/* SEARCH AND FILTER */
+
+.toolbar {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    align-items: center;
+}
+
+.search-box {
+    width: 280px;
+    flex-shrink: 0;
+}
+
+.search-box input {
+    width: 100%;
+    padding: 12px;
+    text-align: left;
+}
+
+input, select {
+    width: 100%;
+    min-width: 0;
+    border: 1px solid #e2e8f0;
+    border-radius: 9px;
+    padding: 12px;
+    outline: none;
+    background: white;
+    font-size: 13px;
+}
+
+/* TABLE */
+
+.panel {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.table-wrap {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 720px;
+}
+
+th, td {
+    padding: 13px 10px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+    font-size: 12px;
+}
+
+th {
+    background: #f8fafc;
+    color: #64748b;
+    font-size: 11px;
+}
+
+.table-image {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+    background: #f5f7fb;
+    border-radius: 8px;
+}
+
+.actions {
+    display: flex;
+    gap: 5px;
+}
+
+.empty {
+    background: white;
+    text-align: center;
+    padding: 35px 15px;
+    border-radius: 12px;
+    color: var(--muted);
+    font-size: 13px;
+    grid-column: 1/-1;
+}
+
+/* FORM */
+
+.form-panel {
+    max-width: 800px;
+    background: white;
+    padding: 25px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+}
+
+.form-panel h2 {
+    font-size: 18px;
+    margin-bottom: 22px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group label {
+    font-size: 12px;
+    font-weight: bold;
+    color: #475569;
+}
+
+.form-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 23px;
+}
+
+.preview-box {
+    margin-top: 15px;
+    display: none;
+}
+
+.preview-box img {
+    width: 130px;
+    height: 110px;
+    object-fit: contain;
+    background: #f1f5f9;
+    border-radius: 10px;
+    padding: 7px;
+}
+
+/* MOBILE BOTTOM NAV */
+
+.bottom-nav {
+    display: none;
+}
+
+/* MOBILE */
+
+@media(max-width: 1100px) {
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media(max-width: 700px) {
+
+    .sidebar {
+        display: none;
+    }
+
+    .main {
+        margin-left: 0;
+        width: 100%;
+    }
+
+    .topbar {
+        height: 64px;
+        padding: 0 17px;
+    }
+
+    .topbar h3 {
+        font-size: 15px;
+    }
+
+    .admin-info {
+        display: none;
+    }
+
+    .content {
+        padding: 19px 15px 105px;
+    }
+
+    .welcome {
+        margin-bottom: 19px;
+    }
+
+    .welcome h1 {
+        font-size: 22px;
+    }
+
+    .hero {
+        padding: 23px 19px;
+        border-radius: 15px;
+    }
+
+    .hero h2 {
+        font-size: 19px;
+        max-width: 230px;
+    }
+
+    .hero p {
+        max-width: 240px;
+        font-size: 12px;
+    }
+
+    .hero-icon {
+        right: 10px;
+        top: 27px;
+        font-size: 65px;
+    }
+
+    .stats {
+        grid-template-columns: repeat(2, minmax(0,1fr));
+        gap: 10px;
+    }
+
+    .stat-card {
+        padding: 14px;
+        border-radius: 13px;
+    }
+
+    .stat-card h2 {
+        font-size: 23px;
+    }
+
+    .stat-card p {
+        font-size: 11px;
+    }
+
+    .stat-icon {
+        width: 34px;
+        height: 34px;
+        font-size: 17px;
+    }
+
+    .section-head {
+        margin-top: 23px;
+    }
+
+    .section-head h2 {
+        font-size: 16px;
+    }
+
+    .product-grid {
+        grid-template-columns: repeat(2, minmax(0,1fr));
+        gap: 11px;
+    }
+
+    .product {
+        padding: 9px;
+        border-radius: 13px;
+    }
+
+    .product-image {
+        height: 120px;
+    }
+
+    .product-info {
+        padding-top: 9px;
+    }
+
+    .product h3 {
+        font-size: 12px;
+    }
+
+    .product-price {
+        font-size: 12px;
+    }
+
+    .product-category {
+        font-size: 9px;
+    }
+
+    .product-bottom {
+        flex-wrap: wrap;
+    }
+
+    .toolbar {
+        flex-direction: column;
+    }
+
+    .toolbar .btn {
+        width: 100%;
+        padding: 13px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .form-panel {
+        padding: 17px;
+        border-radius: 14px;
+    }
+
+    .form-panel h2 {
+        font-size: 16px;
+    }
+
+    input, select {
+        min-height: 45px;
+        font-size: 14px;
+    }
+
+    .form-actions {
+        flex-direction: column;
+    }
+
+    .form-actions button {
+        width: 100%;
+        padding: 13px;
+    }
+
+    .panel {
+        padding: 13px;
+    }
+
+    .bottom-nav {
+        position: fixed;
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 72px;
+        padding: 7px 4px calc(7px + env(safe-area-inset-bottom));
+        background: white;
+        border-top: 1px solid var(--border);
+        z-index: 30;
+        box-shadow: 0 -5px 20px #1725540a;
+    }
+
+    .bottom-nav button {
+        border: 0;
+        background: transparent;
+        color: #94a3b8;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+        font-size: 9px;
+        font-weight: bold;
+    }
+
+    .bottom-nav button span {
+        font-size: 21px;
+    }
+
+    .bottom-nav button.active {
+        color: var(--blue);
+    }
+
+    .bottom-nav button.active span {
+        background: #eff6ff;
+        border-radius: 10px;
+        padding: 3px 12px;
+    }
+
+    .table-wrap {
+        overflow: visible;
+    }
+
+    table {
+        min-width: 0;
+    }
+
+    #barangTable tr {
+        display: block;
+        background: #f8fafc;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 12px;
+        margin-bottom: 12px;
+        position: relative;
+    }
+
+    #barangTable td {
+        display: block;
+        border: 0;
+        padding: 5px 0;
+        font-size: 12px;
+    }
+
+    #barangTable td:first-child {
+        float: left;
+        margin-right: 12px;
+    }
+
+    #barangTable td:nth-child(2) {
+        font-weight: bold;
+        padding-top: 8px;
+    }
+
+    #barangTable td:last-child {
+        clear: both;
+        padding-top: 12px;
+    }
+
+    #barangTable td:nth-child(3)::before {
+        content: "Nama: ";
+        color: var(--muted);
+    }
+
+    #barangTable td:nth-child(4)::before {
+        content: "Kategori: ";
+        color: var(--muted);
+    }
+
+    #barangTable td:nth-child(5)::before {
+        content: "Harga: ";
+        color: var(--muted);
+    }
+
+    #barangTable td:nth-child(6)::before {
+        content: "Stok: ";
+        color: var(--muted);
+    }
+
+    #barangTable td:nth-child(7)::before {
+        content: "Status: ";
+        color: var(--muted);
+    }
+
+    #barangTable .table-image {
+        width: 76px;
+        height: 76px;
+    }
+
+    #riwayatTable tr {
+        display: block;
+        background: #f8fafc;
+        border: 1px solid var(--border);
+        border-radius: 11px;
+        padding: 12px;
+        margin-bottom: 10px;
+    }
+
+    #riwayatTable td {
+        display: block;
+        border: 0;
+        padding: 5px 0;
+        font-size: 12px;
+    }
+
+    #riwayatTable td:nth-child(2)::before {
+        content: "Kode: ";
+        color: var(--muted);
+    }
+
+    #riwayatTable td:nth-child(3)::before {
+        content: "Barang: ";
+        color: var(--muted);
+    }
+
+    #riwayatTable td:nth-child(4)::before {
+        content: "Jenis: ";
+        color: var(--muted);
+    }
+
+    #riwayatTable td:nth-child(5)::before {
+        content: "Jumlah: ";
+        color: var(--muted);
+    }
+
+    #riwayatTable td:nth-child(6)::before {
+        content: "Keterangan: ";
+        color: var(--muted);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<!-- SIDEBAR DESKTOP -->
+<aside class="sidebar">
+
+    <div class="brand">
+        <div>
+            <h2>R-Tech Garage</h2>
+            <p>WORKSHOP INVENTORY</p>
+        </div>
+    </div>
+
+    <div class="menu-label">MENU UTAMA</div>
+
+    <button class="nav-btn active" onclick="showPage('dashboard',this)">
+        <span class="nav-icon"></span> Dashboard
+    </button>
+
+    <button class="nav-btn" onclick="showPage('barang',this)">
+        <span class="nav-icon"></span> Data Barang
+    </button>
+
+    <button class="nav-btn" onclick="showPage('tambah',this)">
+        <span class="nav-icon"></span> Tambah Barang
+    </button>
+
+    <button class="nav-btn" onclick="showPage('transaksi',this)">
+        <span class="nav-icon"></span> Transaksi
+    </button>
+
+    <button class="nav-btn" onclick="showPage('riwayat',this)">
+        <span class="nav-icon"></span> Riwayat
+    </button>
+
+    <div class="sidebar-bottom">
+        <p><b>R-Tech Garage</b></p>
+        <p>Pengelolan inventory bengkel.</p>
+    </div>
+
+</aside>
+
+<!-- MAIN -->
+<div class="main">
+
+    <header class="topbar">
+        <h3 id="pageTitle">Dashboard</h3>
+
+        <div class="topbar-right">
+            <div class="admin-info">
+                <p>Administrator</p>
+                <small>Pengelola Bengkel</small>
+            </div>
+            <div class="admin">R</div>
+        </div>
+    </header>
+
+    <main class="content">
+
+        <!-- DASHBOARD -->
+        <section id="dashboard" class="page active">
+
+            <div class="welcome">
+                <h1>Dashboard Inventory </h1>
+                <p>Selamat datang! Pantau stok barang bengkel Anda di sini.</p>
+            </div>
+
+            <div class="hero">
+                <div class="hero-icon"></div>
+                <h2>Kelola Bengkel Lebih Mudah!</h2>
+                <p>Pantau stok sparepart, catat barang masuk dan keluar dalam satu aplikasi.</p>
+            </div>
+
+            <div class="stats">
+
+                <div class="stat-card">
+                    <div class="stat-top"></div>
+                    <p>Total Jenis Barang</p>
+                    <h2 id="totalBarang">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top"></div>
+                    <p>Total Stok</p>
+                    <h2 id="totalStok">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top"></div>
+                    <p>Stok Menipis</p>
+                    <h2 id="stokMenipis">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top"></div>
+                    <p>Stok Habis</p>
+                    <h2 id="stokHabis">0</h2>
+                </div>
+
+            </div>
+
+            <div class="section-head">
+                <h2>Produk Inventory</h2>
+                <button class="link-btn" onclick="bukaHalaman('barang')">
+                    Lihat Semua →
+                </button>
+            </div>
+
+            <div class="product-grid" id="dashboardProducts"></div>
+
+        </section>
+
+        <!-- DATA BARANG -->
+        <section id="barang" class="page">
+
+            <div class="welcome">
+                <h1>Data Barang </h1>
+                <p>Daftar seluruh sparepart dan perlengkapan bengkel.</p>
+            </div>
+
+            <div class="toolbar">
+                <div class="search-box">
+                    <input id="search" placeholder="Cari nama atau kode barang..." oninput="renderBarang()">
+                </div>
+
+                <select id="filter" onchange="renderBarang()">
+                    <option value="">Semua Kategori</option>
+                    <option>Oli</option>
+                    <option>Mesin</option>
+                    <option>Rem</option>
+                    <option>Kelistrikan</option>
+                    <option>Ban</option>
+                    <option>Lainnya</option>
+                </select>
+
+                <button class="btn" onclick="bukaHalaman('tambah')">
+                    + Tambah
+                </button>
+
+            </div>
+
+            <div class="panel">
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Foto</th>
+                                <th>Kode</th>
+                                <th>Nama</th>
+                                <th>Kategori</th>
+                                <th>Harga</th>
+                                <th>Stok</th>
+                                <th>Status</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="barangTable"></tbody>
+                    </table>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- TAMBAH BARANG -->
+        <section id="tambah" class="page">
+
+            <div class="welcome">
+                <h1 id="judulForm">Tambah Barang </h1>
+                <p>Masukkan informasi produk ke dalam inventory bengkel.</p>
+            </div>
+
+            <div class="form-panel">
+
+                <h2>Informasi Produk</h2>
+
+                <form id="formBarang">
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label>Kode Barang</label>
+                            <input id="kode" placeholder="Contoh: BRG006" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Nama Barang</label>
+                            <input id="nama" placeholder="Nama sparepart" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Kategori</label>
+                            <select id="kategori" required>
+                                <option value="">Pilih kategori</option>
+                                <option>Oli</option>
+                                <option>Mesin</option>
+                                <option>Rem</option>
+                                <option>Kelistrikan</option>
+                                <option>Ban</option>
+                                <option>Lainnya</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Harga Barang (Rp)</label>
+                            <input type="number" id="harga" min="0" placeholder="Contoh: 65000" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Jumlah Stok</label>
+                            <input type="number" id="stok" min="0" placeholder="Contoh: 20" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Minimum Stok</label>
+                            <input type="number" id="minimum" min="0" value="5" required>
+                        </div>
+
+                        <div class="form-group" style="grid-column:1/-1">
+                            <label>URL Foto Produk</label>
+                            <input type="url" id="foto" placeholder="https://alamat-gambar.com/foto.jpg" oninput="previewFoto()">
+                        </div>
+
+                    </div>
+
+                    <div class="preview-box" id="previewBox">
+                        <p style="font-size:12px;margin-bottom:8px">Preview Foto:</p>
+                        <img id="preview" alt="Preview produk">
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn">
+                             Simpan Barang
+                        </button>
+
+                        <button type="button" class="btn btn-gray" onclick="resetForm()">
+                            Reset Form
+                        </button>
+                    </div>
+
+                </form>
+
+            </div>
+
+        </section>
+
+        <!-- TRANSAKSI -->
+        <section id="transaksi" class="page">
+
+            <div class="welcome">
+                <h1>Transaksi Barang </h1>
+                <p>Catat barang masuk dan barang keluar dari gudang.</p>
+            </div>
+
+            <div class="form-panel">
+
+                <h2>Form Transaksi</h2>
+
+                <form id="formTransaksi">
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label>Pilih Barang</label>
+                            <select id="pilihBarang" required>
+                                <option value="">Pilih barang</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Jenis Transaksi</label>
+                            <select id="jenis" required>
+                                <option value="">Pilih jenis</option>
+                                <option value="Masuk">Barang Masuk</option>
+                                <option value="Keluar">Barang Keluar</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Jumlah Barang</label>
+                            <input type="number" id="jumlah" min="1" step="1" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Keterangan</label>
+                            <input id="keterangan" placeholder="Contoh: Pembelian stok">
+                        </div>
+
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-green">
+                            Simpan Transaksi
+                        </button>
+                    </div>
+
+                </form>
+
+            </div>
+
+        </section>
+
+        <!-- RIWAYAT -->
+        <section id="riwayat" class="page">
+
+            <div class="welcome">
+                <h1>Riwayat Transaksi </h1>
+                <p>Daftar aktivitas barang masuk dan barang keluar.</p>
+            </div>
+
+            <div class="panel">
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Tanggal</th>
+                                <th>Kode</th>
+                                <th>Nama Barang</th>
+                                <th>Jenis</th>
+                                <th>Jumlah</th>
+                                <th>Keterangan</th>
+                            </tr>
+                        </thead>
+                        <tbody id="riwayatTable"></tbody>
+                    </table>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+</div>
+
+<!-- NAVIGASI BAWAH HP -->
+<nav class="bottom-nav">
+
+    <button class="active" onclick="showPage('dashboard',this)">
+        <span></span>
+        Home
+    </button>
+
+    <button onclick="showPage('barang',this)">
+        <span></span>
+        Barang
+    </button>
+
+    <button onclick="showPage('tambah',this)">
+        <span></span>
+        Tambah
+    </button>
+
+    <button onclick="showPage('transaksi',this)">
+        <span></span>
+        Transaksi
+    </button>
+
+    <button onclick="showPage('riwayat',this)">
+        <span></span>
+        Riwayat
+    </button>
+
+</nav>
+
+<script>
+
+// =====================================
+// DATA PRODUK
+// =====================================
+
+const dataAwal = [
+{
+    kode:"BRG001",
+    nama:"Oli Mesin MPX",
+    kategori:"Oli",
+    harga:65000,
+    stok:20,
+    minimum:5,
+    foto:"https://a-static.mlcdn.com.br/800x800/oleo-de-motor-motul-3000-4t-20w50-jaso-ma2-mineral-1-litro/manosmotopecas/4487155/098fe5eaab4445b2ebdc32f4574931ab.jpeg"
+},
+{
+    kode:"BRG002",
+    nama:"Busi NGK",
+    kategori:"Mesin",
+    harga:18000,
+    stok:15,
+    minimum:5,
+    foto:"https://imageflow.rad.eu/1/7O8RyiNxpmz5q5VyLda8Wm5h5dFB5yL6o62MNayCWkqV8/spark-plugs-ngk-plug-er9eh-standard.jpg?bgcolor=ffffff&height=600&quality=80&scale=canvas&width=600"
+},
+{
+    kode:"BRG003",
+    nama:"Kampas Rem",
+    kategori:"Rem",
+    harga:45000,
+    stok:3,
+    minimum:5,
+    foto:"https://i.ebayimg.com/images/g/WDoAAOSwDwloKHC7/s-l960.jpg"
+},
+{
+    kode:"BRG004",
+    nama:"Aki Motor",
+    kategori:"Kelistrikan",
+    harga:250000,
+    stok:8,
+    minimum:3,
+    foto:"https://mtxparts.com/cdn/shop/files/XT12B-4-F_1200x1200_crop_center.png?v=1736320969"
+},
+{
+    kode:"BRG005",
+    nama:"Ban Tubeless",
+    kategori:"Ban",
+    harga:180000,
+    stok:0,
+    minimum:3,
+    foto:"https://cdn.ralali.id/assets/img/Libraries/100000178726001_MAXXIS_Extramaxx_M6233W_120_70_17_Tubeless_Free_Pentil_dan_Cairan_Anti_Bocor-d7601fe6ae8c0becaa715a07b151a1d4-1.png"
+}
+];
+
+// =====================================
+// LOCAL STORAGE
+// =====================================
+
+function loadData(key, fallback) {
+    try {
+        const value = JSON.parse(localStorage.getItem(key));
+        return Array.isArray(value) ? value : fallback;
+    } catch {
+        return fallback;
+    }
+}
+
+let barang = loadData("bengkelBarang", dataAwal);
+let riwayat = loadData("bengkelRiwayat", []);
+let editKode = null;
+
+function simpan() {
+    localStorage.setItem("bengkelBarang", JSON.stringify(barang));
+    localStorage.setItem("bengkelRiwayat", JSON.stringify(riwayat));
+}
+
+// =====================================
+// FUNGSI BANTUAN
+// =====================================
+
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, c => ({
+        "&":"&amp;",
+        "<":"&lt;",
+        ">":"&gt;",
+        '"':"&quot;",
+        "'":"&#39;"
+    })[c]);
+}
+
+function rupiah(nilai) {
+    return "Rp " + Number(nilai).toLocaleString("id-ID");
+}
+
+function statusStok(b) {
+    if (Number(b.stok) === 0) {
+        return '<span class="status habis">Habis</span>';
+    }
+
+    if (Number(b.stok) <= Number(b.minimum)) {
+        return '<span class="status menipis">Menipis</span>';
+    }
+
+    return '<span class="status aman">Aman</span>';
+}
+
+function fotoProduk(url, nama, className="product-image") {
+    if (!url) {
+        return `<div class="foto-kosong"></div>`;
+    }
+
+    const safeURL = escapeHTML(url);
+    const safeName = escapeHTML(nama);
+
+    return `
+        <img
+            class="${className}"
+            src="${safeURL}"
+            alt="${safeName}"
+            loading="lazy"
+            onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext x=%2250%25%22 y=%2255%25%22 font-size=%2245%22 text-anchor=%22middle%22%3E%3C/text%3E%3C/svg%3E'"
+        >
+    `;
+}
+
+// =====================================
+// NAVIGASI
+// =====================================
+
+const pageNames = {
+    dashboard:"Dashboard",
+    barang:"Data Barang",
+    tambah:"Tambah Barang",
+    transaksi:"Transaksi Barang",
+    riwayat:"Riwayat Transaksi"
+};
+
+function showPage(id, button) {
+
+    document.querySelectorAll(".page").forEach(p => {
+        p.classList.remove("active");
+    });
+
+    document.getElementById(id).classList.add("active");
+
+    document.getElementById("pageTitle").textContent = pageNames[id];
+
+    document.querySelectorAll(".nav-btn, .bottom-nav button").forEach(b => {
+        b.classList.remove("active");
+    });
+
+    if (button) button.classList.add("active");
+
+    document.querySelectorAll(".nav-btn, .bottom-nav button").forEach(b => {
+        const action = b.getAttribute("onclick") || "";
+        if (action.includes("'" + id + "'")) {
+            b.classList.add("active");
+        }
+    });
+
+    update();
+}
+
+function bukaHalaman(id) {
+    showPage(id, null);
+}
+
+// =====================================
+// DASHBOARD
+// =====================================
+
+function renderDashboard() {
+
+    document.getElementById("totalBarang").textContent = barang.length;
+
+    document.getElementById("totalStok").textContent =
+        barang.reduce((total,b) => total + Number(b.stok), 0);
+
+    document.getElementById("stokMenipis").textContent =
+        barang.filter(b =>
+            Number(b.stok) > 0 &&
+            Number(b.stok) <= Number(b.minimum)
+        ).length;
+
+    document.getElementById("stokHabis").textContent =
+        barang.filter(b => Number(b.stok) === 0).length;
+
+    const grid = document.getElementById("dashboardProducts");
+
+    grid.innerHTML = barang.slice(0,6).map(b => `
+        <div class="product">
+
+            ${fotoProduk(b.foto,b.nama)}
+
+            <div class="product-info">
+
+                <span class="product-category">
+                    ${escapeHTML(b.kategori)}
+                </span>
+
+                <h3>${escapeHTML(b.nama)}</h3>
+
+                <div class="product-price">
+                    ${rupiah(b.harga)}
+                </div>
+
+                <div class="product-bottom">
+                    <small>Stok: ${b.stok}</small>
+                    ${statusStok(b)}
+                </div>
+
+            </div>
+        </div>
+    `).join("") || '<div class="empty">Belum ada produk.</div>';
+}
+
+// =====================================
+// DATA BARANG
+// =====================================
+
+function renderBarang() {
+
+    const keyword = document.getElementById("search").value.toLowerCase();
+    const kategori = document.getElementById("filter").value;
+
+    const hasil = barang.filter(b => {
+
+        const cocok =
+            b.nama.toLowerCase().includes(keyword) ||
+            b.kode.toLowerCase().includes(keyword);
+
+        const cocokKategori =
+            kategori === "" || b.kategori === kategori;
+
+        return cocok && cocokKategori;
+    });
+
+    document.getElementById("barangTable").innerHTML =
+        hasil.map(b => {
+
+            const key = encodeURIComponent(b.kode);
+
+            return `
+            <tr>
+
+                <td>${fotoProduk(b.foto,b.nama,"table-image")}</td>
+                <td>${escapeHTML(b.kode)}</td>
+                <td>${escapeHTML(b.nama)}</td>
+                <td>${escapeHTML(b.kategori)}</td>
+                <td>${rupiah(b.harga)}</td>
+                <td>${b.stok}</td>
+                <td>${statusStok(b)}</td>
+
+                <td>
+                    <div class="actions">
+
+                        <button class="btn-small edit"
+                        onclick="editBarang(decodeURIComponent('${key}'))">
+                            Edit
+                        </button>
+
+                        <button class="btn-small delete"
+                        onclick="hapusBarang(decodeURIComponent('${key}'))">
+                            Hapus
+                        </button>
+
+                    </div>
+                </td>
+
+            </tr>
+            `;
+        }).join("") ||
+        '<tr><td colspan="8" class="empty">Barang tidak ditemukan.</td></tr>';
+}
+
+// =====================================
+// PREVIEW FOTO
+// =====================================
+
+function previewFoto() {
+
+    const url = document.getElementById("foto").value;
+    const box = document.getElementById("previewBox");
+    const img = document.getElementById("preview");
+
+    if (!url) {
+        box.style.display = "none";
+        return;
+    }
+
+    img.src = url;
+    box.style.display = "block";
+
+    img.onerror = function() {
+        box.style.display = "none";
+    };
+}
+
+// =====================================
+// RESET FORM
+// =====================================
+
+function resetForm() {
+
+    document.getElementById("formBarang").reset();
+
+    document.getElementById("minimum").value = 5;
+
+    document.getElementById("previewBox").style.display = "none";
+
+    editKode = null;
+
+    document.getElementById("judulForm").textContent = "Tambah Barang ";
+}
+
+// =====================================
+// TAMBAH / EDIT BARANG
+// =====================================
+
+document.getElementById("formBarang").addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    const data = {
+        kode:document.getElementById("kode").value.trim(),
+        nama:document.getElementById("nama").value.trim(),
+        kategori:document.getElementById("kategori").value,
+        harga:Number(document.getElementById("harga").value),
+        stok:Number(document.getElementById("stok").value),
+        minimum:Number(document.getElementById("minimum").value),
+        foto:document.getElementById("foto").value.trim()
+    };
+
+    if (
+        !data.kode ||
+        !data.nama ||
+        !data.kategori ||
+        data.harga < 0 ||
+        data.stok < 0 ||
+        data.minimum < 0 ||
+        !Number.isFinite(data.harga) ||
+        !Number.isInteger(data.stok) ||
+        !Number.isInteger(data.minimum)
+    ) {
+        alert("Periksa kembali data barang!");
+        return;
+    }
+
+    if (editKode !== null) {
+
+        const index = barang.findIndex(b => b.kode === editKode);
+
+        if (barang.some((b,i) => b.kode === data.kode && i !== index)) {
+            alert("Kode barang sudah digunakan!");
+            return;
+        }
+
+        barang[index] = data;
+
+        alert("Data berhasil diperbarui!");
+
+    } else {
+
+        if (barang.some(b => b.kode === data.kode)) {
+            alert("Kode barang sudah digunakan!");
+            return;
+        }
+
+        barang.push(data);
+
+        alert("Barang berhasil ditambahkan!");
+    }
+
+    resetForm();
+    simpan();
+    bukaHalaman("barang");
+
+});
+
+// =====================================
+// EDIT BARANG
+// =====================================
+
+function editBarang(kode) {
+
+    const b = barang.find(b => b.kode === kode);
+
+    if (!b) return;
+
+    editKode = kode;
+
+    document.getElementById("kode").value = b.kode;
+    document.getElementById("nama").value = b.nama;
+    document.getElementById("kategori").value = b.kategori;
+    document.getElementById("harga").value = b.harga;
+    document.getElementById("stok").value = b.stok;
+    document.getElementById("minimum").value = b.minimum;
+    document.getElementById("foto").value = b.foto || "";
+
+    document.getElementById("judulForm").textContent = "Edit Barang ✏️";
+
+    previewFoto();
+
+    bukaHalaman("tambah");
+}
+
+// =====================================
+// HAPUS BARANG
+// =====================================
+
+function hapusBarang(kode) {
+
+    if (!confirm("Yakin ingin menghapus barang ini?")) return;
+
+    barang = barang.filter(b => b.kode !== kode);
+
+    simpan();
+    update();
+
+    alert("Barang berhasil dihapus!");
+}
+
+// =====================================
+// PILIHAN TRANSAKSI
+// =====================================
+
+function renderPilihan() {
+
+    const pilihan = document.getElementById("pilihBarang");
+
+    pilihan.innerHTML = '<option value="">Pilih barang</option>';
+
+    barang.forEach(b => {
+
+        const option = document.createElement("option");
+
+        option.value = b.kode;
+
+        option.textContent =
+            b.kode + " - " + b.nama + " (Stok: " + b.stok + ")";
+
+        pilihan.appendChild(option);
+
+    });
+}
+
+// =====================================
+// TRANSAKSI BARANG
+// =====================================
+
+document.getElementById("formTransaksi").addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    const kode = document.getElementById("pilihBarang").value;
+    const jenis = document.getElementById("jenis").value;
+    const jumlah = Number(document.getElementById("jumlah").value);
+    const keterangan = document.getElementById("keterangan").value.trim();
+
+    const b = barang.find(b => b.kode === kode);
+
+    if (!b || !Number.isInteger(jumlah) || jumlah <= 0) {
+        alert("Masukkan transaksi dengan benar!");
+        return;
+    }
+
+    if (jenis === "Keluar" && jumlah > b.stok) {
+        alert("Stok tidak mencukupi!");
+        return;
+    }
+
+    if (jenis === "Masuk") {
+        b.stok += jumlah;
+    } else {
+        b.stok -= jumlah;
+    }
+
+    riwayat.unshift({
+        tanggal:new Date().toLocaleString("id-ID"),
+        kode:b.kode,
+        nama:b.nama,
+        jenis:jenis,
+        jumlah:jumlah,
+        keterangan:keterangan || "-"
+    });
+
+    simpan();
+
+    this.reset();
+
+    update();
+
+    alert("Transaksi berhasil disimpan!");
+});
+
+// =====================================
+// RIWAYAT
+// =====================================
+
+function renderRiwayat() {
+
+    document.getElementById("riwayatTable").innerHTML =
+        riwayat.map(r => `
+            <tr>
+                <td>${escapeHTML(r.tanggal)}</td>
+                <td>${escapeHTML(r.kode)}</td>
+                <td>${escapeHTML(r.nama)}</td>
+                <td>
+                    <span class="status ${
+                        r.jenis === "Masuk" ? "aman" : "menipis"
+                    }">
+                        ${escapeHTML(r.jenis)}
+                    </span>
+                </td>
+                <td>${r.jumlah}</td>
+                <td>${escapeHTML(r.keterangan)}</td>
+            </tr>
+        `).join("") ||
+        '<tr><td colspan="6" class="empty">Belum ada transaksi.</td></tr>';
+}
+
+// =====================================
+// UPDATE TAMPILAN
+// =====================================
+
+function update() {
+    renderDashboard();
+    renderBarang();
+    renderPilihan();
+    renderRiwayat();
+}
+
+// JALANKAN PROGRAM
+update();
+
+</script>
+
+</body>
+</html>
